@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keluarga Hantu Kocak — Parodi Horor Nusantara</title>
+<style>
+  :root{
+    --bg:#1a1128;
+    --bg2:#241736;
+    --purple:#7c5cff;
+    --pink:#ff6fb5;
+    --green:#7CFFB2;
+    --yellow:#FFD66B;
+    --white:#F5F0FF;
+    --muted:#b3a5cc;
+    --card:#2c1e42;
+    --radius:24px;
+    --shadow:0 20px 50px rgba(0,0,0,0.4);
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(124,92,255,0.18), transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(255,111,181,0.15), transparent 40%),
+      var(--bg);
+    color:var(--white);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.logo,.tag{font-family:'Baloo 2',sans-serif;}
+
+  /* floating ghost emojis background */
+  .ghost-float{position:fixed; font-size:2rem; opacity:.15; animation:drift 14s linear infinite; z-index:0; pointer-events:none;}
+  @keyframes drift{0%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-40px) rotate(10deg);}100%{transform:translateY(0) rotate(0deg);}}
+
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(26,17,40,0.8); backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .nav{max-width:1200px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:8px;}
+  .logo span{color:var(--pink);}
+  nav ul{list-style:none;display:flex;gap:30px;}
+  nav a{text-decoration:none;color:var(--white);font-weight:500;font-size:.95rem;opacity:.85;transition:.2s;}
+  nav a:hover{opacity:1;color:var(--yellow);}
+  .badge-fun{
+    background:var(--yellow); color:#3a2a00; padding:9px 18px; border-radius:50px;
+    font-weight:700; font-size:.82rem;
+  }
+
+  /* HERO */
+  .hero{
+    max-width:1000px;margin:0 auto;padding:90px 28px 60px;text-align:center;position:relative;z-index:2;
+  }
+  .disclaimer{
+    display:inline-block; background:rgba(255,214,107,0.12); border:1px solid rgba(255,214,107,0.4);
+    color:var(--yellow); padding:10px 20px; border-radius:50px; font-size:.82rem; margin-bottom:26px; font-weight:600;
+  }
+  .hero h1{font-size:3.2rem;line-height:1.2;margin-bottom:20px;}
+  .hero h1 span{color:var(--pink);}
+  .hero p{color:var(--muted); font-size:1.05rem; max-width:560px; margin:0 auto 36px; line-height:1.7;}
+  .hero-btns{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    padding:15px 30px; border-radius:50px; text-decoration:none; font-weight:700; font-size:.95rem;
+    transition:.25s; display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:none;
+  }
+  .btn-primary{background:var(--purple); color:#fff; box-shadow:0 10px 26px rgba(124,92,255,0.4);}
+  .btn-primary:hover{transform:translateY(-3px);}
+  .btn-ghost{background:transparent; border:2px solid var(--pink); color:var(--pink);}
+  .btn-ghost:hover{background:var(--pink); color:#1a1128;}
+
+  section{padding:80px 28px; position:relative; z-index:2;}
+  .section-head{text-align:center;max-width:600px;margin:0 auto 50px;}
+  .tag{color:var(--green);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.78rem;margin-bottom:10px;display:block;}
+  .section-head h2{font-size:2.1rem;margin-bottom:12px;}
+  .section-head p{color:var(--muted);font-size:.98rem;line-height:1.7;}
+
+  /* FAMILY CARDS */
+  .fam-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+  .fam-card{
+    background:var(--card); border-radius:var(--radius); padding:30px 24px; text-align:center;
+    box-shadow:var(--shadow); transition:.3s; border:1px solid rgba(255,255,255,0.05); position:relative; overflow:hidden;
+  }
+  .fam-card:hover{transform:translateY(-8px) rotate(-1deg);}
+  .fam-emoji{font-size:4rem; margin-bottom:14px; display:block;}
+  .fam-card h3{font-size:1.2rem; margin-bottom:8px; color:var(--yellow);}
+  .fam-role{font-size:.75rem; color:var(--pink); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; display:block;}
+  .fam-card p{font-size:.86rem; color:var(--muted); line-height:1.6;}
+  .fam-stat{
+    margin-top:16px; padding-top:16px; border-top:1px dashed rgba(255,255,255,0.15);
+    font-size:.78rem; color:var(--green); font-weight:600;
+  }
+
+  /* MENU KONYOL */
+  .menu-section{background:var(--bg2); border-radius:40px; max-width:1200px; margin:0 auto; padding:70px 40px;}
+  .menu-grid{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:0;}
+  .menu-item{
+    display:flex; justify-content:space-between; align-items:center; padding:20px 10px;
+    border-bottom:1px dashed rgba(255,255,255,0.12);
+  }
+  .menu-item:last-child{border-bottom:none;}
+  .menu-left{display:flex; align-items:center; gap:16px;}
+  .menu-emoji{font-size:1.8rem;}
+  .menu-name{font-weight:600; font-size:1.02rem;}
+  .menu-desc{font-size:.8rem; color:var(--muted); margin-top:3px;}
+  .menu-price{color:var(--yellow); font-weight:700; font-family:'Baloo 2'; white-space:nowrap;}
+
+  /* TESTIMONI KOCAK */
+  .testi-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi-card{
+    background:var(--card); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,0.05);
+  }
+  .testi-stars{color:var(--yellow); margin-bottom:12px;}
+  .testi-card p{font-size:.9rem; color:var(--muted); line-height:1.6; margin-bottom:16px; font-style:italic;}
+  .testi-user{display:flex; align-items:center; gap:10px;}
+  .testi-avatar{width:40px;height:40px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+  .testi-user b{font-size:.88rem; display:block;}
+  .testi-user span{font-size:.74rem; color:var(--muted);}
+
+  /* FAQ KOCAK */
+  .faq-wrap{max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:14px;}
+  .faq-item{background:var(--card); border-radius:16px; padding:20px 24px; border:1px solid rgba(255,255,255,0.06);}
+  .faq-item h4{color:var(--green); font-size:.98rem; margin-bottom:8px;}
+  .faq-item p{font-size:.86rem; color:var(--muted); line-height:1.6;}
+
+  /* CTA final - NO transaction, just for laughs sharing */
+  .cta-final{
+    max-width:1000px; margin:0 auto; text-align:center; background:linear-gradient(135deg,#3a2a5c,#241736);
+    border-radius:36px; padding:70px 40px; border:1px solid rgba(255,255,255,0.08);
+  }
+  .cta-final h2{font-size:2rem; margin-bottom:14px;}
+  .cta-final p{color:var(--muted); max-width:480px; margin:0 auto 30px;}
+
+  footer{padding:50px 28px 30px; text-align:center; position:relative; z-index:2;}
+  footer .disclaimer-big{
+    max-width:700px; margin:0 auto 24px; background:rgba(255,111,181,0.08); border:1px solid rgba(255,111,181,0.3);
+    border-radius:18px; padding:20px 26px; font-size:.85rem; color:var(--muted); line-height:1.7;
+  }
+  footer .disclaimer-big b{color:var(--pink);}
+  footer p.copy{font-size:.8rem; color:var(--muted);}
+
+  @media(max-width:980px){
+    nav ul{display:none;}
+    .fam-grid{grid-template-columns:repeat(2,1fr);}
+    .testi-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:560px){
+    .hero h1{font-size:2.2rem;}
+    .fam-grid{grid-template-columns:1fr;}
+    .menu-section{padding:40px 22px; border-radius:26px;}
+    .menu-item{flex-direction:column; align-items:flex-start; gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<span class="ghost-float" style="top:10%;left:5%;">👻</span>
+<span class="ghost-float" style="top:60%;left:88%;animation-delay:3s;">💀</span>
+<span class="ghost-float" style="top:80%;left:15%;animation-delay:6s;">🎃</span>
+
+<header>
+  <div class="nav">
+    <div class="logo">🏚️ Klinik <span>Halu Sejahtera</span></div>
+    <nav>
+      <ul>
+        <li><a href="#keluarga">Keluarga</a></li>
+        <li><a href="#menu">Menu "Jasa"</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <span class="badge-fun">😂 100% Fiksi & Hiburan</span>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="disclaimer">⚠️ PARODI KOMEDI — TIDAK ADA TRANSAKSI NYATA, TIDAK ADA JASA GAIB SUNGGUHAN</span>
+  <h1>Kaya Mendadak Ala <span>Keluarga Hantu</span> Paling Absurd Sedunia</h1>
+  <p>Selamat datang di rumah horor paling gagal serem se-Nusantara. Isinya cuma tuyul yang males kerja, kuntilanak yang rambutnya kribo abis creambath, sampai kuntilbapak yang sibuk mikirin cicilan motor. Semua di sini murni buat ketawa — bukan buat percaya beneran ya!</p>
+  <div class="hero-btns">
+    <a class="btn btn-primary" href="#keluarga">Kenalan Sama Hantunya 👻</a>
+    <a class="btn btn-ghost" href="#menu">Lihat "Menu" Ngaco 📜</a>
+  </div>
+</section>
+
+<section id="keluarga">
+  <div class="section-head">
+    <span class="tag">Meet The Fam</span>
+    <h2>Keluarga Hantu Paling Kocak</h2>
+    <p>Karakter fiksi rekaan buat lucu-lucuan. Kalau ada yang mirip dengan tetanggamu, itu cuma kebetulan (atau memang tetanggamu emang aneh).</p>
+  </div>
+  <div class="fam-grid">
+    <div class="fam-card">
+      <span class="fam-emoji">🧞</span>
+      <h3>Tuyul Slebew</h3>
+      <span class="fam-role">CEO Malas Kerja</span>
+      <p>Katanya bisa nyolong duit orang, tapi kerjaannya cuma rebahan sambil main HP curian sinyal tetangga.</p>
+      <div class="fam-stat">Skill: Ngilang pas disuruh kerja 💨</div>
+    </div>
+    <div class="fam-card">
+      <span class="fam-emoji">👩‍🦱</span>
+      <h3>Kuntilanak Kribo</h3>
+      <span class="fam-role">Influencer Gagal</span>
+      <p>Rambutnya panjang tapi susah diikat kuncir, jadi tiap nampakin diri malah keselek rambut sendiri.</p>
+      <div class="fam-stat">Skill: Ketawa serem tapi keselek 😱</div>
+    </div>
+    <div class="fam-card">
+      <span class="fam-emoji">🧔‍♂️</span>
+      <h3>Kuntilbapak</h3>
+      <span class="fam-role">Bapak-Bapak Komplek</span>
+      <p>Muncul tengah malam bukan buat nakut-nakutin, tapi buat ronda sambil bawa kopi item & rokok kretek.</p>
+      <div class="fam-stat">Skill: Curhat soal cicilan sampai subuh ☕</div>
+    </div>
+    <div class="fam-card">
+      <span class="fam-emoji">👩‍🍳</span>
+      <h3>Kuntilibu</h3>
+      <span class="fam-role">Ratu Julid Sekomplek</span>
+      <p>Kerjaannya ngegosipin hantu lain di grup WA arisan gaib. Paling galak kalau menu takjilnya kurang pedas.</p>
+      <div class="fam-stat">Skill: Nyinyir 24 jam nonstop 🗣️</div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="menu-section">
+    <div class="section-head">
+      <span class="tag">"Layanan" Absurd</span>
+      <h2>Daftar Menu Ngasal</h2>
+      <p>Bukan harga beneran, bukan jasa beneran — cuma bit komedi biar kalian ketawa ngakak.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-left">
+          <span class="menu-emoji">🧞</span>
+          <div>
+            <div class="menu-name">Paket "Kaya Mendadak" ala Tuyul</div>
+            <div class="menu-desc">Isinya cuma tuyul ngasih recehan 500 perak dari celengan sendiri</div>
+          </div>
+        </div>
+        <div class="menu-price">Gratis (dan gak akan pernah nyata) 😹</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-left">
+          <span class="menu-emoji">👩‍🦱</span>
+          <div>
+            <div class="menu-name">Jasa Nakut-nakutin Tagihan Netflix</div>
+            <div class="menu-desc">Kuntilanak muncul pas kamu lupa cancel langganan streaming</div>
+          </div>
+        </div>
+        <div class="menu-price">Bayar pakai rasa malu 🙈</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-left">
+          <span class="menu-emoji">🧔‍♂️</span>
+          <div>
+            <div class="menu-name">Konsultasi Cicilan Motor Sama Kuntilbapak</div>
+            <div class="menu-desc">Curhat bareng sampai subuh, endingnya tetap nunggak juga</div>
+          </div>
+        </div>
+        <div class="menu-price">Modal kopi item aja ☕</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-left">
+          <span class="menu-emoji">👩‍🍳</span>
+          <div>
+            <div class="menu-name">Paket Julid Sekomplek by Kuntilibu</div>
+            <div class="menu-desc">Digosipin abis-abisan di grup arisan gaib RT 13</div>
+          </div>
+        </div>
+        <div class="menu-price">Harga: Reputasimu 😂</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimoni">
+  <div class="section-head">
+    <span class="tag">Testimoni Ngaco</span>
+    <h2>Kata Mereka (Yang Ngarang)</h2>
+    <p>Semua testimoni di bawah ini fiktif belaka, dibuat buat lucu-lucuan doang.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <p>"Udah nunggu tuyulnya dateng 3 taun, yang dateng malah tukang somay. Tapi somaynya enak sih, 5 bintang!"</p>
+      <div class="testi-user">
+        <div class="testi-avatar">🙃</div>
+        <div><b>Budi (Bukan) Sultan</b><span>Warga +62 Random</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <p>"Kuntilibu-nya berisik banget, tapi masakan rendangnya juara. Jadi pasrah aja digosipin tiap malam."</p>
+      <div class="testi-user">
+        <div class="testi-avatar">😅</div>
+        <div><b>Siti Halu Beneran</b><span>Komplek Antah Berantah</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <p>"Kuntilbapak lebih rajin ronda daripada satpam asli. Salut, walau tetap gak bikin kaya."</p>
+      <div class="testi-user">
+        <div class="testi-avatar">🤣</div>
+        <div><b>Joko Kocak</b><span>Ketua RT Fiktif</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section-head">
+    <span class="tag">Pertanyaan Ngaco</span>
+    <h2>FAQ (Frequently Asked Jokes)</h2>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item">
+      <h4>Apakah ini beneran bisa bikin kaya?</h4>
+      <p>Nggak. Ini murni parodi komedi. Kalau mau kaya, coba nabung, kerja, atau usaha — dijamin lebih ampuh daripada nunggu tuyul kribo.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Boleh transfer uang ke sini?</h4>
+      <p>Big NO. Situs ini nggak punya nomor rekening, nggak jualan jasa apapun, dan nggak ada link pembayaran. Kalau ada yang minta transfer atas nama "pesugihan", itu 100% penipuan — laporkan aja!</p>
+    </div>
+    <div class="faq-item">
+      <h4>Kuntilibu-nya beneran ada?</h4>
+      <p>Cuma ada di imajinasi kita bertiga: kamu, aku, dan tukang somay yang lewat tadi.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cta-final">
+    <h2>Makasih Udah Mampir & Ketawa 😄</h2>
+    <p>Ingat ya — halaman ini 100% hiburan fiksi. Kalau lagi butuh bantuan soal keuangan beneran, mendingan ngobrol sama orang yang kamu percaya atau ahli keuangan asli, bukan hantu-hantuan.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="disclaimer-big">
+    ⚠️ <b>Disclaimer:</b> Seluruh konten di halaman ini adalah karya fiksi/parodi untuk tujuan hiburan semata. Tidak ada praktik supranatural, jasa, produk, atau transaksi finansial nyata yang ditawarkan di sini. Segala kemiripan dengan penawaran "pesugihan" di dunia nyata adalah kebetulan dan sekaligus peringatan — jangan pernah percaya dan jangan pernah transfer uang ke pihak manapun yang menjanjikan kekayaan instan lewat cara gaib.
+  </div>
+  <p class="copy">© 2026 Klinik Halu Sejahtera — Parodi Belaka. Dibuat cuma buat senyum-senyum sendiri.</p>
+</footer>
+
+</body>
+</html>
